@@ -1,0 +1,13 @@
+id,name,arrival,priority,duration
+P01,Avery,08:00,3,20
+P02,Blake,08:05,5,10
+P03,Casey,08:08,1,15
+P04,Drew,08:12,2,12
+P05,Emery,08:20,2,8
+P06,Frankie,08:20,2,6
+P07,Gray,08:25,4,12
+P08,Harper,09:05,1,20
+P09,Indigo,09:10,3,10
+P10,Jordan,09:10,3,8
+P11,Kai,09:50,5,10
+P12,Logan,10:30,2,15

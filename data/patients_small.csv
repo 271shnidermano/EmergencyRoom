@@ -1,0 +1,6 @@
+id,name,arrival,priority,duration
+T01,Alex,08:00,3,20
+T02,Bailey,08:05,5,10
+T03,Charlie,08:10,1,15
+T04,Dana,08:20,2,10
+T05,Ellis,08:20,2,10

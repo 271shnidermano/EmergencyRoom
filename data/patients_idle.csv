@@ -1,0 +1,4 @@
+id,name,arrival,priority,duration
+I01,First,08:00,3,10
+I02,Second,09:00,5,10
+I03,Third,09:00,1,5
