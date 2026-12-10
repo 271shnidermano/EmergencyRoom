@@ -1,0 +1,12 @@
+Emergency Room Simulator — Student Starter
+
+1. Open THIS folder (not its parent) in VS Code.
+2. Run `javac *.java` then `java ERMain` from a terminal in this folder.
+3. Before coding, inspect Patient.java and TreatmentRecord.java. Times are int minutes since midnight (08:00 = 480).
+4. Patient.formatTime(minutes) formats HH:MM; TreatmentRecord.getWaitMinutes() computes wait.
+5. Only Patient.java and EmergencyRoomSimulator.java need changes for the CORE.
+   Extensions MAY modify other supplied classes or add new ones.
+6. Input files are in data/. Start with data/patients_small.csv.
+7. No external libraries, build tools, or packages required. Java 11+.
+8. Both partners must contribute and understand the simulation; document roles in README.
+9. Keep the 25-point semester project rubric and README requirements.
