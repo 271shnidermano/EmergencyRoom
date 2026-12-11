@@ -31,7 +31,17 @@ public class Patient implements Comparable<Patient> {
         // TODO 1: Priority 1 must come BEFORE priority 2, etc.
         // For equal priorities, the EARLIER arrival must come first.
         // If both are equal, use id alphabetically to break the tie.
-        return 0;
+        int priorityOrder = Integer.compare(priority, other.priority);
+        if (priorityOrder != 0) {
+            return priorityOrder;
+        }
+
+        int arrivalOrder = Integer.compare(arrivalMinutes, other.arrivalMinutes);
+        if (arrivalOrder != 0) {
+            return arrivalOrder;
+        }
+
+        return id.compareTo(other.id);
     }
 
     @Override
