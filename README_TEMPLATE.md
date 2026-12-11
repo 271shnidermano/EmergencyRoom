@@ -1,7 +1,7 @@
 # Emergency Room Simulator — Semester 1 Project
 
 ## Student information
-Name(s):
+Name(s): Olivia Shniderman
 Project partner contribution (if applicable; describe each person’s specific work):
 Both partners should be able to explain the full simulation.
 
