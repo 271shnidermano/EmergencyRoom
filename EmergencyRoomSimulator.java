@@ -14,30 +14,74 @@ public class EmergencyRoomSimulator {
         int nextArrivalIndex = 0;
         int currentMinutes = arrivals.isEmpty() ? 0 : arrivals.get(0).getArrivalMinutes();
 
-        // TODO 2: Complete the simulation.
         // Keep going while there are unarrived patients OR waiting patients.
         // If no one is waiting, jump the clock forward to the next arrival.
         // Add every patient whose arrival is <= currentMinutes to waiting.
         // Select ONE patient (highest urgency), record start/end, advance clock.
         // Treatments are NEVER interrupted by a later arrival.
+        while (nextArrivalIndex < arrivals.size() || !waiting.isEmpty()) {
+            while (nextArrivalIndex < arrivals.size()
+                    && arrivals.get(nextArrivalIndex).getArrivalMinutes() <= currentMinutes) {
+                waiting.offer(arrivals.get(nextArrivalIndex));
+                nextArrivalIndex++;
+            }
 
+            if (waiting.isEmpty()) {
+                currentMinutes = arrivals.get(nextArrivalIndex).getArrivalMinutes();
+                continue;
+            }
+
+            Patient next = waiting.poll();
+            int start = currentMinutes;
+            int end = start + next.getDurationMinutes();
+            completed.add(new TreatmentRecord(next, start, end));
+            currentMinutes = end;
+        }
         return completed;
     }
 
     /** Print each completed treatment in chronological treatment order.
      * Use the provided Patient.formatTime(int) to display HH:MM times. */
     public static void printReport(List<TreatmentRecord> completed) {
-        // TODO 3: Times are integer minutes since midnight.
+        // Times are integer minutes since midnight.
         // Patient.formatTime(...) already formats them for display.
         // TreatmentRecord.getWaitMinutes() already calculates waiting time.
         // For each treatment, show patient ID/name, urgency,
         // arrival time, treatment start/end, and minutes spent waiting.
-        System.out.println("Treatment report not yet implemented.");
+        for (TreatmentRecord treatment : completed) {
+            Patient patient = treatment.getPatient();
+            System.out.println(patient.getName() + " (" + patient.getId()
+                    + ") | Urgency: " + patient.getPriority());
+            System.out.println("Arrived: " + Patient.formatTime(patient.getArrivalMinutes())
+                    + " | Treated: " + Patient.formatTime(treatment.getStartMinutes())
+                    + " - " + Patient.formatTime(treatment.getEndMinutes())
+                    + " | Waited: " + treatment.getWaitMinutes() + " minutes");
+            System.out.println();
+        }
     }
 
     /** Print total treated, average wait (minutes), and longest wait (minutes). */
     public static void printSummary(List<TreatmentRecord> completed) {
-        // TODO 4: Handle an empty completed list without dividing by zero.
-        System.out.println("Summary not yet implemented.");
+        if (completed.isEmpty()) {
+            System.out.println("No patients treated.");
+            return;
+        }
+
+        int totalWait = 0;
+        TreatmentRecord longestWait = completed.get(0);
+        for (TreatmentRecord treatment : completed) {
+            totalWait += treatment.getWaitMinutes();
+            if (treatment.getWaitMinutes() > longestWait.getWaitMinutes()) {
+                longestWait = treatment;
+            }
+        }
+
+        double averageWait = (double) totalWait / completed.size();
+        Patient patient = longestWait.getPatient();
+        System.out.println(completed.size() + " total patients treated.");
+        System.out.println("Average wait time: " + averageWait + ". "
+                + patient.getName() + " (" + patient.getId()
+                + ") had the longest wait time: " + longestWait.getWaitMinutes()
+                + " minutes.");
     }
 }
