@@ -8,7 +8,7 @@ public class ERMain {
         try {
             List<Patient> arrivals = PatientFile.load(file);
             System.out.println("EMERGENCY ROOM SIMULATOR");
-            System.out.println("Single doctor | no interruption of an active treatment");
+            System.out.println("Two doctors | no interruption of an active treatment");
             System.out.println("Priority 1 = highest urgency; priority 5 = lowest");
             System.out.println("Loaded " + arrivals.size() + " patients from " + file);
             System.out.println();
